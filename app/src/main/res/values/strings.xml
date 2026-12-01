@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Pdf-Opendigi</string>
+    <string name="share_target_label">Converter em PDF</string>
+    <string name="home_subtitle">Leitor de PDF gratuito, sem anúncios e sem rastreio</string>
+
+    <string name="action_open_pdf">Abrir PDF</string>
+    <string name="action_open_pdf_desc">Escolha um arquivo PDF no aparelho</string>
+    <string name="action_camera_pdf">Câmera para PDF</string>
+    <string name="action_camera_pdf_desc">Fotografe documentos e gere um PDF</string>
+    <string name="action_gallery_pdf">Imagens para PDF</string>
+    <string name="action_gallery_pdf_desc">Escolha fotos da galeria e gere um PDF</string>
+    <string name="action_text_pdf">Texto para PDF</string>
+    <string name="action_text_pdf_desc">Escreva ou cole um texto e gere um PDF</string>
+
+    <string name="recent_files">Recentes</string>
+    <string name="no_recent_files">Os PDFs que você abrir aparecem aqui.</string>
+    <string name="remove_from_recents">Remover dos recentes</string>
+    <string name="removed_from_recents">Removido dos recentes</string>
+
+    <string name="menu_go_to_page">Ir para página</string>
+    <string name="menu_night_mode">Modo noturno</string>
+    <string name="menu_share">Compartilhar</string>
+    <string name="menu_print">Imprimir</string>
+    <string name="menu_about">Sobre</string>
+    <string name="page_indicator" translatable="false">%1$d / %2$d</string>
+    <string name="go_to_page_hint">Página (1 a %1$d)</string>
+    <string name="ok" translatable="false">OK</string>
+    <string name="cancel">Cancelar</string>
+
+    <string name="error_open_pdf">Não foi possível abrir este PDF.</string>
+    <string name="error_file_unavailable">O arquivo não está mais disponível.</string>
+    <string name="error_no_camera">Nenhum app de câmera encontrado.</string>
+    <string name="error_create_pdf">Não foi possível criar o PDF.</string>
+    <string name="error_print">Não foi possível imprimir.</string>
+    <string name="password_title">PDF protegido</string>
+    <string name="password_hint">Senha</string>
+    <string name="password_wrong">Senha incorreta.</string>
+    <string name="password_unsupported">Este PDF é protegido por senha. Abrir PDFs com senha exige Android 15 ou superior.</string>
+
+    <string name="create_title_images">Criar PDF de imagens</string>
+    <string name="create_title_text">Criar PDF de texto</string>
+    <string name="create_add_camera">Câmera</string>
+    <string name="create_add_gallery">Galeria</string>
+    <string name="create_generate">Gerar PDF</string>
+    <string name="create_empty">Adicione fotos pela câmera ou pela galeria.\nArraste para mudar a ordem das páginas.</string>
+    <string name="create_text_hint">Digite ou cole o texto aqui</string>
+    <string name="create_text_empty">Digite algum texto primeiro.</string>
+    <string name="create_page_count">%1$d página(s)</string>
+    <string name="create_working">Gerando PDF…</string>
+    <string name="create_saved">PDF salvo</string>
+    <string name="create_another_photo">Tirar outra foto?</string>
+    <string name="create_another_photo_yes">Outra foto</string>
+    <string name="create_another_photo_no">Pronto</string>
+    <string name="remove_page">Remover página</string>
+    <string name="page_size">Tamanho da página</string>
+    <string name="page_size_a4" translatable="false">A4</string>
+    <string name="page_size_fit">Igual à imagem</string>
+
+    <string name="about_text">Pdf-Opendigi %1$s\n\nLeitor de PDF gratuito e de código aberto.\n\n• Sem anúncios\n• Sem rastreio e sem coleta de dados\n• Funciona sem internet\n\nOs arquivos ficam somente no seu aparelho.</string>
+</resources>

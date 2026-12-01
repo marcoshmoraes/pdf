@@ -1,0 +1,15 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- folha com canto dobrado -->
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M38,28h22l14,14v36c0,1.66 -1.34,3 -3,3H38c-1.66,0 -3,-1.34 -3,-3V31c0,-1.66 1.34,-3 3,-3z" />
+    <path android:fillColor="#FFCDD2" android:pathData="M60,28v11c0,1.66 1.34,3 3,3h11z" />
+    <!-- linhas de texto -->
+    <path android:fillColor="#C62828" android:pathData="M42,50h24v3H42z M42,57h24v3H42z M42,64h16v3H42z" />
+    <!-- selo "aberto" (O de Opendigi) -->
+    <path android:fillColor="#C62828"
+        android:pathData="M66,62a9,9 0,1 1,0 18a9,9 0,1 1,0 -18z" />
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M66,65.5a5.5,5.5 0,1 1,0 11a5.5,5.5 0,1 1,0 -11zM66,68.5a2.5,2.5 0,1 0,0 5a2.5,2.5 0,1 0,0 -5z" />
+</vector>

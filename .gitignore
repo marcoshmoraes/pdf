@@ -1,0 +1,16 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+captures/
+.externalNativeBuild/
+.cxx/
+# Nunca versionar chaves de assinatura
+*.jks
+*.keystore
+keystore.properties
+
+# Chave de debug pública (só para testes), versionada para que as atualizações de teste instalem por cima
+!app/debug.keystore

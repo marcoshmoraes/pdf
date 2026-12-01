@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand">#C62828</color>
+    <color name="brand_dark">#8E0000</color>
+    <color name="brand_light">#FFCDD2</color>
+    <color name="viewer_background">#5F6368</color>
+    <color name="icon_background">#C62828</color>
+</resources>

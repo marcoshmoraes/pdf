@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_target_label">Convert to PDF</string>
+    <string name="home_subtitle">Free PDF reader, no ads and no tracking</string>
+
+    <string name="action_open_pdf">Open PDF</string>
+    <string name="action_open_pdf_desc">Pick a PDF file on your device</string>
+    <string name="action_camera_pdf">Camera to PDF</string>
+    <string name="action_camera_pdf_desc">Photograph documents and make a PDF</string>
+    <string name="action_gallery_pdf">Images to PDF</string>
+    <string name="action_gallery_pdf_desc">Pick photos from your gallery and make a PDF</string>
+    <string name="action_text_pdf">Text to PDF</string>
+    <string name="action_text_pdf_desc">Type or paste text and make a PDF</string>
+
+    <string name="recent_files">Recent</string>
+    <string name="no_recent_files">PDFs you open will show up here.</string>
+    <string name="remove_from_recents">Remove from recent</string>
+    <string name="removed_from_recents">Removed from recent</string>
+
+    <string name="menu_go_to_page">Go to page</string>
+    <string name="menu_night_mode">Night mode</string>
+    <string name="menu_share">Share</string>
+    <string name="menu_print">Print</string>
+    <string name="menu_about">About</string>
+    <string name="go_to_page_hint">Page (1 to %1$d)</string>
+    <string name="cancel">Cancel</string>
+
+    <string name="error_open_pdf">Could not open this PDF.</string>
+    <string name="error_file_unavailable">The file is no longer available.</string>
+    <string name="error_no_camera">No camera app found.</string>
+    <string name="error_create_pdf">Could not create the PDF.</string>
+    <string name="error_print">Could not print.</string>
+    <string name="password_title">Protected PDF</string>
+    <string name="password_hint">Password</string>
+    <string name="password_wrong">Wrong password.</string>
+    <string name="password_unsupported">This PDF is password protected. Opening protected PDFs requires Android 15 or newer.</string>
+
+    <string name="create_title_images">PDF from images</string>
+    <string name="create_title_text">PDF from text</string>
+    <string name="create_add_camera">Camera</string>
+    <string name="create_add_gallery">Gallery</string>
+    <string name="create_generate">Make PDF</string>
+    <string name="create_empty">Add photos from the camera or gallery.\nDrag to reorder pages.</string>
+    <string name="create_text_hint">Type or paste text here</string>
+    <string name="create_text_empty">Type some text first.</string>
+    <string name="create_page_count">%1$d page(s)</string>
+    <string name="create_working">Making PDF…</string>
+    <string name="create_saved">PDF saved</string>
+    <string name="create_another_photo">Take another photo?</string>
+    <string name="create_another_photo_yes">Another photo</string>
+    <string name="create_another_photo_no">Done</string>
+    <string name="remove_page">Remove page</string>
+    <string name="page_size">Page size</string>
+    <string name="page_size_fit">Same as image</string>
+
+    <string name="about_text">Pdf-Opendigi %1$s\n\nFree and open source PDF reader.\n\n• No ads\n• No tracking, no data collection\n• Works offline\n\nYour files stay on your device.</string>
+</resources>

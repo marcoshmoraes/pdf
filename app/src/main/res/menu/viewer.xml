@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/action_share" android:icon="@drawable/ic_share"
+        android:title="@string/menu_share" app:showAsAction="ifRoom" />
+    <item android:id="@+id/action_print" android:icon="@drawable/ic_print"
+        android:title="@string/menu_print" app:showAsAction="ifRoom" />
+    <item android:id="@+id/action_go_to_page" android:title="@string/menu_go_to_page"
+        app:showAsAction="never" />
+    <item android:id="@+id/action_night" android:checkable="true"
+        android:title="@string/menu_night_mode" app:showAsAction="never" />
+</menu>

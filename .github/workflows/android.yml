@@ -1,0 +1,88 @@
+name: Android build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      VERSION_CODE: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v3
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Versão
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            echo "VERSION_NAME=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+          else
+            echo "VERSION_NAME=1.0.${{ github.run_number }}" >> "$GITHUB_ENV"
+          fi
+
+      - name: Chave de assinatura (se configurada nos Secrets)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/upload.jks"
+            {
+              echo "PDF_KEYSTORE_FILE=$RUNNER_TEMP/upload.jks"
+              echo "PDF_KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD"
+              echo "PDF_KEY_ALIAS=$KEY_ALIAS"
+              echo "PDF_KEY_PASSWORD=$KEY_PASSWORD"
+            } >> "$GITHUB_ENV"
+            echo "Release será assinado com a chave de upload."
+          else
+            echo "::warning::Secrets de assinatura não configurados: o APK de release sairá sem assinatura."
+          fi
+
+      - name: Compilar
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug assembleRelease bundleRelease
+
+      - name: Organizar arquivos
+        run: |
+          mkdir -p out
+          cp app/build/outputs/apk/debug/app-debug.apk "out/Pdf-Opendigi-${VERSION_NAME}-debug.apk"
+          for f in app/build/outputs/apk/release/*.apk; do
+            case "$f" in
+              *unsigned*) cp "$f" "out/Pdf-Opendigi-${VERSION_NAME}-release-unsigned.apk" ;;
+              *) cp "$f" "out/Pdf-Opendigi-${VERSION_NAME}.apk" ;;
+            esac
+          done
+          cp app/build/outputs/bundle/release/app-release.aab "out/Pdf-Opendigi-${VERSION_NAME}.aab"
+          ls -la out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pdf-Opendigi-${{ env.VERSION_NAME }}
+          path: out/*
+
+      - name: Publicar Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" out/* \
+            --title "Pdf-Opendigi $VERSION_NAME" \
+            --notes-file RELEASE_NOTES.md
