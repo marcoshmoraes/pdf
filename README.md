@@ -51,7 +51,7 @@ Requisitos: JDK 17 e Android SDK (ou Android Studio).
    keyAlias=upload
    keyPassword=...
    ```
-3. **Nova versão**: crie uma tag, por exemplo `git tag v1.0.1 && git push origin v1.0.1`. O Actions compila e cria a Release com APK e AAB. O `versionCode` é o número da execução do Actions (sempre crescente).
+3. **Nova versão**: altere o número em [`version.txt`](version.txt) (ex.: `1.0.1`) e faça commit na `main`. O Actions compila e cria a Release `v1.0.1` com APK e AAB. (Também funciona criando uma Release ou tag `vX.Y.Z` pelo GitHub.) O `versionCode` é o número da execução do Actions, sempre crescente, como a Play Store exige.
 4. Na **Play Console**: crie o app, ative a *Assinatura de apps do Google Play*, envie o `.aab`.
    - Política de privacidade: use o link do arquivo [PRIVACY.md](PRIVACY.md).
    - Segurança dos dados: declare que o app **não coleta nem compartilha dados**.
