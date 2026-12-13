@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="share_target_label">Convert to PDF</string>
-    <string name="home_subtitle">Free PDF reader, no ads and no tracking</string>
+    <string name="home_subtitle">PDF reader and maker, free and ad-free</string>
 
     <string name="action_open_pdf">Open PDF</string>
     <string name="action_open_pdf_desc">Pick a PDF file on your device</string>
@@ -53,5 +53,5 @@
     <string name="page_size">Page size</string>
     <string name="page_size_fit">Same as image</string>
 
-    <string name="about_text">Pdf-Opendigi %1$s\n\nFree and open source PDF reader.\n\n• No ads\n• No tracking, no data collection\n• Works offline\n\nYour files stay on your device.</string>
+    <string name="about_text">Opendigi PDF %1$s\n\nFree and open source PDF reader and maker.\n\n• No ads\n• No tracking, no data collection\n• Works offline\n\nYour files stay on your device.\n\nDeveloped by Marcos Henrique de Moraes.</string>
 </resources>

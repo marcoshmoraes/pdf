@@ -63,19 +63,19 @@ jobs:
       - name: Organizar arquivos
         run: |
           mkdir -p out
-          cp app/build/outputs/apk/debug/app-debug.apk "out/Pdf-Opendigi-${VERSION_NAME}-debug.apk"
+          cp app/build/outputs/apk/debug/app-debug.apk "out/Opendigi-PDF-${VERSION_NAME}-debug.apk"
           for f in app/build/outputs/apk/release/*.apk; do
             case "$f" in
-              *unsigned*) cp "$f" "out/Pdf-Opendigi-${VERSION_NAME}-release-unsigned.apk" ;;
-              *) cp "$f" "out/Pdf-Opendigi-${VERSION_NAME}.apk" ;;
+              *unsigned*) cp "$f" "out/Opendigi-PDF-${VERSION_NAME}-release-unsigned.apk" ;;
+              *) cp "$f" "out/Opendigi-PDF-${VERSION_NAME}.apk" ;;
             esac
           done
-          cp app/build/outputs/bundle/release/app-release.aab "out/Pdf-Opendigi-${VERSION_NAME}.aab"
+          cp app/build/outputs/bundle/release/app-release.aab "out/Opendigi-PDF-${VERSION_NAME}.aab"
           ls -la out
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Pdf-Opendigi-${{ env.VERSION_NAME }}
+          name: Opendigi-PDF-${{ env.VERSION_NAME }}
           path: out/*
 
       # Publica uma Release quando: (a) uma tag vX.Y.Z é enviada/criada, ou
@@ -95,5 +95,5 @@ jobs:
             fi
           fi
           gh release view "$TAG" >/dev/null 2>&1 || \
-            gh release create "$TAG" --target "$GITHUB_SHA" --title "Pdf-Opendigi ${TAG#v}" --notes-file RELEASE_NOTES.md
+            gh release create "$TAG" --target "$GITHUB_SHA" --title "Opendigi PDF ${TAG#v}" --notes-file RELEASE_NOTES.md
           gh release upload "$TAG" out/* --clobber

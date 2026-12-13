@@ -1,6 +1,8 @@
-# Pdf-Opendigi
+# Opendigi PDF — Leitor e Criador de PDF
 
-Leitor de PDF para Android **gratuito, sem anúncios e sem rastreio**. Funciona 100% offline (o app nem pede permissão de internet).
+Desenvolvido por **Marcos Henrique de Moraes** (Marcos Moraes).
+
+Leitor e criador de PDF para Android **gratuito, sem anúncios e sem rastreio**. Funciona 100% offline (o app nem pede permissão de internet).
 
 ## Recursos
 
@@ -20,11 +22,15 @@ Veja a aba [Releases](../../releases). Cada versão traz:
 
 | Arquivo | Para quê |
 |---|---|
-| `Pdf-Opendigi-X.Y.Z-debug.apk` | Instalar e testar no celular |
-| `Pdf-Opendigi-X.Y.Z.apk` | Versão final assinada (quando a chave estiver configurada) |
-| `Pdf-Opendigi-X.Y.Z.aab` | Enviar para a Google Play Console |
+| `Opendigi-PDF-X.Y.Z-debug.apk` | Instalar e testar no celular |
+| `Opendigi-PDF-X.Y.Z.apk` | Versão final assinada (quando a chave estiver configurada) |
+| `Opendigi-PDF-X.Y.Z.aab` | Enviar para a Google Play Console |
 
 Cada push na `main` também gera os arquivos em **Actions → Android build → Artifacts**.
+
+## Material da Play Store
+
+Ícone, imagem de destaque, capturas de tela, logo do desenvolvedor e textos da ficha estão em [`play-store/`](play-store/FICHA-PLAY-STORE.md). As imagens são geradas a partir de `play-store/src/assets.html` com `node play-store/src/render.js play-store/src/assets.html play-store`.
 
 ## Compilar localmente
 

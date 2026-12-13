@@ -1,10 +1,10 @@
-## Pdf-Opendigi
+## Opendigi PDF
 
-Leitor de PDF gratuito, **sem anúncios e sem rastreio**. Funciona sem internet.
+Leitor e criador de PDF gratuito, **sem anúncios e sem rastreio**. Funciona sem internet.
 
 **Qual arquivo baixar?**
-- `Pdf-Opendigi-X.Y.Z.apk`: instale este no celular (assinado com a chave do app).
-- `Pdf-Opendigi-X.Y.Z.aab`: pacote para enviar à Google Play Console.
+- `Opendigi-PDF-X.Y.Z.apk`: instale este no celular (assinado com a chave do app).
+- `Opendigi-PDF-X.Y.Z.aab`: pacote para enviar à Google Play Console.
 - `...-debug.apk`: versão de testes; pode ser instalada junto com a versão normal.
 
 **Recursos**
@@ -14,3 +14,5 @@ Leitor de PDF gratuito, **sem anúncios e sem rastreio**. Funciona sem internet.
 - Câmera para PDF, imagens da galeria para PDF, texto para PDF
 - Imprimir PDFs (impressoras ou "Salvar como PDF")
 - "Converter em PDF": compartilhe imagens ou texto de qualquer app
+
+Desenvolvido por Marcos Henrique de Moraes.

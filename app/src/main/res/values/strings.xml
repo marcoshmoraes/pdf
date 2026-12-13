@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Pdf-Opendigi</string>
+    <string name="app_name" translatable="false">Opendigi PDF</string>
     <string name="share_target_label">Converter em PDF</string>
-    <string name="home_subtitle">Leitor de PDF gratuito, sem anúncios e sem rastreio</string>
+    <string name="home_subtitle">Leitor e criador de PDF, grátis e sem anúncios</string>
 
     <string name="action_open_pdf">Abrir PDF</string>
     <string name="action_open_pdf_desc">Escolha um arquivo PDF no aparelho</string>
@@ -57,5 +57,5 @@
     <string name="page_size_a4" translatable="false">A4</string>
     <string name="page_size_fit">Igual à imagem</string>
 
-    <string name="about_text">Pdf-Opendigi %1$s\n\nLeitor de PDF gratuito e de código aberto.\n\n• Sem anúncios\n• Sem rastreio e sem coleta de dados\n• Funciona sem internet\n\nOs arquivos ficam somente no seu aparelho.</string>
+    <string name="about_text">Opendigi PDF %1$s\n\nLeitor e criador de PDF gratuito e de código aberto.\n\n• Sem anúncios\n• Sem rastreio e sem coleta de dados\n• Funciona sem internet\n\nOs arquivos ficam somente no seu aparelho.\n\nDesenvolvido por Marcos Henrique de Moraes.</string>
 </resources>
