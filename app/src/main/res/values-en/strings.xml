@@ -5,8 +5,8 @@
 
     <string name="action_open_pdf">Open PDF</string>
     <string name="action_open_pdf_desc">Pick a PDF file on your device</string>
-    <string name="action_camera_pdf">Camera to PDF</string>
-    <string name="action_camera_pdf_desc">Photograph documents and make a PDF</string>
+    <string name="action_camera_pdf">Scan document</string>
+    <string name="action_camera_pdf_desc">Edges detected and cropped automatically</string>
     <string name="action_gallery_pdf">Images to PDF</string>
     <string name="action_gallery_pdf_desc">Pick photos from your gallery and make a PDF</string>
     <string name="action_text_pdf">Text to PDF</string>
@@ -37,10 +37,10 @@
 
     <string name="create_title_images">PDF from images</string>
     <string name="create_title_text">PDF from text</string>
-    <string name="create_add_camera">Camera</string>
+    <string name="create_add_camera">Scan</string>
     <string name="create_add_gallery">Gallery</string>
     <string name="create_generate">Make PDF</string>
-    <string name="create_empty">Add photos from the camera or gallery.\nDrag to reorder pages.</string>
+    <string name="create_empty">Scan documents or add photos from the gallery.\nDrag to reorder pages.</string>
     <string name="create_text_hint">Type or paste text here</string>
     <string name="create_text_empty">Type some text first.</string>
     <string name="create_page_count">%1$d page(s)</string>

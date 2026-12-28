@@ -7,7 +7,7 @@ Leitor e criador de PDF para Android **gratuito, sem anúncios e sem rastreio**.
 ## Recursos
 
 - **Leitor**: zoom por pinça e toque duplo, ir para página, modo noturno, indicador de página, lembra a última página lida, lista de recentes, PDFs com senha (Android 15+). Abre PDFs vindos de qualquer app ("Abrir com").
-- **Câmera para PDF**: fotografe várias páginas e gere um PDF.
+- **Scanner de documentos com recorte automático**: fotografe várias páginas e gere um PDF.
 - **Imagens para PDF**: escolha fotos da galeria (seletor de fotos do Android, sem pedir permissão), reordene arrastando, página A4 ou do tamanho da imagem.
 - **Texto para PDF**: digite ou cole um texto e gere um PDF A4.
 - **Impressora de PDF**:

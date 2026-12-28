@@ -89,4 +89,6 @@ dependencies {
     implementation("androidx.recyclerview:recyclerview:1.4.0")
     implementation("androidx.exifinterface:exifinterface:1.4.1")
     implementation("com.google.android.material:material:1.12.0")
+    // Scanner de documentos (bordas automáticas, recorte, perspectiva e filtros), via Google Play services.
+    implementation("com.google.android.gms:play-services-mlkit-document-scanner:16.0.0")
 }

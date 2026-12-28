@@ -7,7 +7,7 @@
 Opendigi PDF: Leitor e Criador
 
 ## Descrição curta (máx. 80 caracteres)
-Leia, crie e imprima PDFs. Câmera e fotos viram PDF. Grátis e sem anúncios.
+Leia, escaneie e crie PDFs com recorte automático. Grátis e sem anúncios.
 
 ## Descrição completa
 Opendigi PDF é o leitor e criador de PDF que faz o que promete: **grátis de verdade, sem anúncios, sem cadastro e sem rastreio.** O app funciona 100% offline e nem pede acesso à internet. Seus arquivos ficam só no seu celular.
@@ -20,9 +20,12 @@ Opendigi PDF é o leitor e criador de PDF que faz o que promete: **grátis de ve
 • Lista de recentes e retomada da última página lida
 • PDFs protegidos por senha (Android 15 ou mais novo)
 
-📷 CÂMERA PARA PDF
-• Fotografe documentos, recibos, contratos e anotações
-• Tire várias fotos seguidas e gere um único PDF
+📷 SCANNER DE DOCUMENTOS
+• Enquadramento automático: o app encontra as bordas do papel sozinho
+• Recorte e correção de perspectiva, mesmo fotografando torto
+• Ajuste dos cantos, girar página e filtros (preto e branco, cores realçadas)
+• Remove sombras e manchas
+• Escaneie várias páginas seguidas e gere um único PDF
 
 🖼️ IMAGENS PARA PDF
 • Escolha fotos da galeria e junte tudo em um PDF
@@ -61,4 +64,4 @@ Desenvolvido por Marcos Henrique de Moraes.
 - **Público-alvo:** 13 anos ou mais (ou "todas as idades", o app não tem conteúdo sensível).
 - **Classificação de conteúdo:** categoria "Utilitário / Produtividade"; responder "não" para todas as perguntas de conteúdo.
 - **Política de privacidade (URL):** https://github.com/marcoshmoraes/pdf/blob/main/PRIVACY.md
-- **Permissões:** nenhuma permissão sensível (câmera usa o app de câmera do sistema; fotos usam o seletor do Android).
+- **Permissões:** nenhuma permissão sensível. O scanner roda no Google Play services; fotos da galeria usam o seletor do Android.

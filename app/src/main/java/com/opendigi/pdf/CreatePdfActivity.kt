@@ -15,6 +15,7 @@ import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
@@ -27,6 +28,9 @@ import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.appbar.MaterialToolbar
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions
+import com.google.mlkit.vision.documentscanner.GmsDocumentScanning
+import com.google.mlkit.vision.documentscanner.GmsDocumentScanningResult
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -63,6 +67,21 @@ class CreatePdfActivity : AppCompatActivity() {
                 .setPositiveButton(R.string.create_another_photo_yes) { _, _ -> launchCamera() }
                 .setNegativeButton(R.string.create_another_photo_no, null)
                 .show()
+        } else if (images.isEmpty() && intent.getStringExtra(EXTRA_START) == START_CAMERA) {
+            finish()
+        }
+    }
+
+    /**
+     * Scanner de documentos: detecta as bordas automaticamente, recorta, corrige a perspectiva,
+     * permite ajustar os cantos, girar e aplicar filtros. As páginas voltam como JPEG já recortado.
+     */
+    private val scanDocument = registerForActivityResult(ActivityResultContracts.StartIntentSenderForResult()) { result ->
+        val pages = if (result.resultCode == RESULT_OK) {
+            GmsDocumentScanningResult.fromActivityResultIntent(result.data)?.pages.orEmpty().map { it.imageUri }
+        } else emptyList()
+        if (pages.isNotEmpty()) {
+            addImages(pages.mapNotNull { keepScannedPage(it) })
         } else if (images.isEmpty() && intent.getStringExtra(EXTRA_START) == START_CAMERA) {
             finish()
         }
@@ -114,7 +133,7 @@ class CreatePdfActivity : AppCompatActivity() {
             }
         }).attachToRecyclerView(list)
 
-        findViewById<View>(R.id.add_camera).setOnClickListener { launchCamera() }
+        findViewById<View>(R.id.add_camera).setOnClickListener { launchScanner() }
         findViewById<View>(R.id.add_gallery).setOnClickListener { launchGallery() }
         pageSizeButton.setOnClickListener {
             pageSize = if (pageSize == PageSize.A4) PageSize.FIT_IMAGE else PageSize.A4
@@ -151,7 +170,7 @@ class CreatePdfActivity : AppCompatActivity() {
             }
             else -> when (intent.getStringExtra(EXTRA_START)) {
                 START_TEXT -> textMode = true
-                START_CAMERA -> launchCamera()
+                START_CAMERA -> launchScanner()
                 START_GALLERY -> launchGallery()
             }
         }
@@ -183,6 +202,36 @@ class CreatePdfActivity : AppCompatActivity() {
         images.addAll(uris)
         refreshImages()
         list.scrollToPosition(images.size - 1)
+    }
+
+    private fun launchScanner() {
+        val options = GmsDocumentScannerOptions.Builder()
+            .setScannerMode(GmsDocumentScannerOptions.SCANNER_MODE_FULL)
+            .setGalleryImportAllowed(true)
+            .setPageLimit(MAX_SCAN_PAGES)
+            .setResultFormats(GmsDocumentScannerOptions.RESULT_FORMAT_JPEG)
+            .build()
+        GmsDocumentScanning.getClient(options).getStartScanIntent(this)
+            .addOnSuccessListener { sender ->
+                try {
+                    scanDocument.launch(IntentSenderRequest.Builder(sender).build())
+                } catch (_: Exception) {
+                    launchCamera()
+                }
+            }
+            // Sem Google Play services (ou scanner indisponível): usa a câmera comum.
+            .addOnFailureListener { launchCamera() }
+    }
+
+    /** Copia a página escaneada para o cache do app, para ela continuar disponível até gerar o PDF. */
+    private fun keepScannedPage(uri: Uri): Uri? = try {
+        val dir = File(cacheDir, "camera").apply { mkdirs() }
+        val file = File(dir, "scan_${System.nanoTime()}.jpg")
+        contentResolver.openInputStream(uri)?.use { input -> file.outputStream().use { input.copyTo(it) } }
+            ?: throw IllegalStateException()
+        Uri.fromFile(file)
+    } catch (_: Exception) {
+        null
     }
 
     private fun launchCamera() {
@@ -311,6 +360,7 @@ class CreatePdfActivity : AppCompatActivity() {
     companion object {
         const val EXTRA_START = "start"
         const val START_CAMERA = "camera"
+        private const val MAX_SCAN_PAGES = 100
         const val START_GALLERY = "gallery"
         const val START_TEXT = "text"
         private const val STATE_TEXT_MODE = "text_mode"

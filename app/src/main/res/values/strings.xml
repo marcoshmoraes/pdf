@@ -6,8 +6,8 @@
 
     <string name="action_open_pdf">Abrir PDF</string>
     <string name="action_open_pdf_desc">Escolha um arquivo PDF no aparelho</string>
-    <string name="action_camera_pdf">Câmera para PDF</string>
-    <string name="action_camera_pdf_desc">Fotografe documentos e gere um PDF</string>
+    <string name="action_camera_pdf">Escanear documento</string>
+    <string name="action_camera_pdf_desc">Bordas detectadas e recortadas automaticamente</string>
     <string name="action_gallery_pdf">Imagens para PDF</string>
     <string name="action_gallery_pdf_desc">Escolha fotos da galeria e gere um PDF</string>
     <string name="action_text_pdf">Texto para PDF</string>
@@ -40,10 +40,10 @@
 
     <string name="create_title_images">Criar PDF de imagens</string>
     <string name="create_title_text">Criar PDF de texto</string>
-    <string name="create_add_camera">Câmera</string>
+    <string name="create_add_camera">Escanear</string>
     <string name="create_add_gallery">Galeria</string>
     <string name="create_generate">Gerar PDF</string>
-    <string name="create_empty">Adicione fotos pela câmera ou pela galeria.\nArraste para mudar a ordem das páginas.</string>
+    <string name="create_empty">Escaneie documentos ou adicione fotos da galeria.\nArraste para mudar a ordem das páginas.</string>
     <string name="create_text_hint">Digite ou cole o texto aqui</string>
     <string name="create_text_empty">Digite algum texto primeiro.</string>
     <string name="create_page_count">%1$d página(s)</string>
